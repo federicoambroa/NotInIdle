@@ -5,9 +5,11 @@ IdlePulse es una aplicación nativa de bandeja para Windows 11. Tras el tiempo d
 ## Uso
 
 1. Ejecutá `IdlePulse.exe`. Aparece un ícono de pulso junto al reloj, posiblemente dentro del menú de íconos ocultos.
-2. Hacé doble clic en el ícono o elegí **Abrir configuración** en su menú. Al minimizar o cerrar esta ventana, IdlePulse vuelve a la bandeja.
+2. Hacé doble clic en el ícono o elegí **Abrir configuración** en su menú. También podés volver a ejecutar el mismo archivo para abrir la configuración de la instancia que ya está en marcha. Al minimizar o cerrar la ventana, IdlePulse vuelve a la bandeja.
 3. Ajustá los valores y pulsá **Guardar**. **Probar ahora** usa los valores de la ventana durante un máximo de 8 segundos, sin guardarlos.
 4. Usá **Pausar**, **Reanudar** o **Salir** desde el menú de la bandeja. Reanudar empieza una espera nueva.
+
+Para abrir la configuración directamente, ejecutá `.\IdlePulse.exe --settings` desde PowerShell en la carpeta del ejecutable.
 
 | Control | Rango y comportamiento |
 | --- | --- |

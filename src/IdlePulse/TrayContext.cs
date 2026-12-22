@@ -13,12 +13,17 @@ internal sealed class TrayContext : ApplicationContext
     private SettingsForm? form;
     private bool disposed;
 
-    internal TrayContext()
+    internal TrayContext(EventWaitHandle openSettings)
     {
         settings = store.Load();
         controller = new MovementController(settings);
 
-        trayIcon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? (Icon)SystemIcons.Application.Clone();
+        using (var iconStream = typeof(TrayContext).Assembly.GetManifestResourceStream("IdlePulse.TrayIcon"))
+        {
+            trayIcon = iconStream is null
+                ? (Icon)SystemIcons.Application.Clone()
+                : new Icon(iconStream, SystemInformation.SmallIconSize);
+        }
         pauseItem = new ToolStripMenuItem("Pausar", null, (_, _) => controller.TogglePause());
         menu = new ContextMenuStrip();
         menu.Items.Add(new ToolStripMenuItem("Abrir configuración", null, (_, _) => OpenSettings()));
@@ -43,13 +48,22 @@ internal sealed class TrayContext : ApplicationContext
         };
 
         timer = new System.Windows.Forms.Timer { Interval = 100 };
-        timer.Tick += (_, _) => controller.Update();
+        timer.Tick += (_, _) =>
+        {
+            if (openSettings.WaitOne(0))
+            {
+                OpenSettings();
+            }
+
+            controller.Update();
+        };
         controller.StatusChanged += UpdateStatus;
         controller.Start();
         UpdateStatus();
+        timer.Start();
     }
 
-    private void OpenSettings()
+    internal void OpenSettings()
     {
         if (form is null || form.IsDisposed)
         {
@@ -91,8 +105,12 @@ internal sealed class TrayContext : ApplicationContext
         tray.Text = $"IdlePulse · {title}";
         form?.UpdateStatus(title, controller.Error);
 
-        timer.Interval = controller.State is MovementState.Moving or MovementState.Testing ? 25 : 100;
-        timer.Enabled = !paused;
+        timer.Interval = controller.State switch
+        {
+            MovementState.Moving or MovementState.Testing => 25,
+            MovementState.Paused or MovementState.Faulted => 250,
+            _ => 100
+        };
     }
 
     protected override void ExitThreadCore()
