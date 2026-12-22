@@ -14,11 +14,9 @@ internal sealed class MovementController(AppSettings settings) : IDisposable
     private const int PreviewMilliseconds = 8000;
     private readonly InputMonitor input = new();
     private AppSettings savedSettings = settings;
-    private AppSettings movementSettings = settings;
     private CursorMotion? motion;
     private Rectangle desktop;
     private long activityAtStart;
-    private long nextMove;
     private long previewEnds;
     private bool returnToPause;
 
@@ -126,7 +124,7 @@ internal sealed class MovementController(AppSettings settings) : IDisposable
             BeginMovement(savedSettings, now, testing: false);
         }
 
-        if (motion is null || now < nextMove)
+        if (motion is null)
         {
             return;
         }
@@ -137,12 +135,7 @@ internal sealed class MovementController(AppSettings settings) : IDisposable
             return;
         }
 
-        nextMove += movementSettings.IntervalMilliseconds;
-        if (nextMove <= now)
-        {
-            nextMove = now + movementSettings.IntervalMilliseconds;
-        }
-        if (motion.Next() is Point target)
+        if (motion.Next(now) is Point target)
         {
             uint tick = unchecked((uint)now);
             input.RememberInjectedTick(tick);
@@ -166,9 +159,7 @@ internal sealed class MovementController(AppSettings settings) : IDisposable
             return;
         }
 
-        movementSettings = settings;
         motion = new CursorMotion(settings, origin, monitor);
-        nextMove = now;
         previewEnds = testing ? now + PreviewMilliseconds : 0;
         SetState(testing ? MovementState.Testing : MovementState.Moving);
     }

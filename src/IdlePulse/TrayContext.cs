@@ -107,7 +107,7 @@ internal sealed class TrayContext : ApplicationContext
 
         timer.Interval = controller.State switch
         {
-            MovementState.Moving or MovementState.Testing => 25,
+            MovementState.Moving or MovementState.Testing => 15,
             MovementState.Paused or MovementState.Faulted => 250,
             _ => 100
         };

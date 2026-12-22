@@ -2,7 +2,7 @@ namespace IdlePulse;
 
 internal sealed record AppSettings
 {
-    internal const int MinIdleSeconds = 5;
+    internal const int MinIdleSeconds = 2;
     internal const int MaxIdleSeconds = 3600;
     internal const int MinAmplitude = 1;
     internal const int MaxAmplitude = 120;
@@ -15,6 +15,7 @@ internal sealed record AppSettings
     public int Randomness { get; init; } = 0;
     public int Amplitude { get; init; } = 4;
     public int IntervalMilliseconds { get; init; } = 100;
+    public bool SmoothMovement { get; init; } = true;
 
     internal AppSettings Normalize()
     {

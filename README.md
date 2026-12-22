@@ -13,10 +13,11 @@ Para abrir la configuración directamente, ejecutá `.\IdlePulse.exe --settings`
 
 | Control | Rango y comportamiento |
 | --- | --- |
-| Inactividad | Entre 5 y 3600 segundos. El valor predeterminado es 120 segundos. Para intervenir antes de que se apague la pantalla, elegí un tiempo menor que el de apagado de Windows. |
+| Inactividad | Entre 2 y 3600 segundos. El valor predeterminado es 120 segundos. Para intervenir antes de que se apague la pantalla, elegí un tiempo menor que el de apagado de Windows. |
 | Aleatoriedad | De 0 a 100 %. En 0 %, alterna horizontalmente entre desplazamientos de hasta 2 px. Los valores intermedios generan curvas suaves. En 100 %, cambia de dirección con pausas breves variables. |
 | Amplitud máxima | Entre 1 y 120 px alrededor del punto de partida. La aleatoriedad determina cuánto de esa amplitud se usa. |
-| Intervalo | Entre 50 y 250 ms en pasos de 25 ms. Un intervalo menor aumenta la frecuencia de movimiento. |
+| Intervalo | Entre 50 y 250 ms en pasos de 25 ms. Con el desplazamiento suave, indica el tiempo previsto de cada recorrido. Los recorridos largos pueden tardar más para mantener el paso corto. |
+| Desplazamiento suave | Activo por defecto. El cursor recorre posiciones intermedias. Si lo desactivás, va directamente al siguiente destino en cada intervalo. |
 
 ## Permisos y configuración
 

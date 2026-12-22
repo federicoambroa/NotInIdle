@@ -17,6 +17,13 @@ internal sealed class SettingsForm : Form
     private readonly TrackBar interval = Slider("Intervalo de movimiento", AppSettings.MinInterval / AppSettings.IntervalStep,
         AppSettings.MaxInterval / AppSettings.IntervalStep);
 
+    private readonly CheckBox smoothMovement = new()
+    {
+        Text = "Desplazamiento suave",
+        AutoSize = true,
+        Anchor = AnchorStyles.Left
+    };
+
     private readonly Label status = new()
     {
         AutoSize = false,
@@ -38,7 +45,7 @@ internal sealed class SettingsForm : Form
         Text = "IdlePulse";
         Icon = icon;
         AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(520, 362);
+        ClientSize = new Size(520, 398);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         MinimizeBox = true;
@@ -49,16 +56,17 @@ internal sealed class SettingsForm : Form
         randomness.Value = settings.Randomness;
         amplitude.Value = settings.Amplitude;
         interval.Value = settings.IntervalMilliseconds / AppSettings.IntervalStep;
+        smoothMovement.Checked = settings.SmoothMovement;
 
         var layout = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             Padding = new Padding(22, 15, 22, 10),
             ColumnCount = 1,
-            RowCount = 7
+            RowCount = 8
         };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        foreach (int height in new[] { 53, 39, 49, 49, 49, 45, 45 })
+        foreach (int height in new[] { 53, 39, 49, 49, 49, 36, 45, 45 })
         {
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, height));
         }
@@ -77,6 +85,7 @@ internal sealed class SettingsForm : Form
         layout.Controls.Add(SettingRow("Amplitud máxima", amplitude, ValueLabel(amplitude, value => $"{value} px")), 0, 3);
         layout.Controls.Add(SettingRow("Intervalo", interval,
             ValueLabel(interval, value => $"{value * AppSettings.IntervalStep} ms")), 0, 4);
+        layout.Controls.Add(smoothMovement, 0, 5);
 
         var buttons = new FlowLayoutPanel
         {
@@ -94,8 +103,8 @@ internal sealed class SettingsForm : Form
         };
         buttons.Controls.Add(save);
         buttons.Controls.Add(test);
-        layout.Controls.Add(buttons, 0, 5);
-        layout.Controls.Add(feedback, 0, 6);
+        layout.Controls.Add(buttons, 0, 6);
+        layout.Controls.Add(feedback, 0, 7);
         Controls.Add(layout);
         ResumeLayout();
     }
@@ -155,7 +164,8 @@ internal sealed class SettingsForm : Form
             IdleSeconds = (int)idleSeconds.Value,
             Randomness = randomness.Value,
             Amplitude = amplitude.Value,
-            IntervalMilliseconds = interval.Value * AppSettings.IntervalStep
+            IntervalMilliseconds = interval.Value * AppSettings.IntervalStep,
+            SmoothMovement = smoothMovement.Checked
         };
     }
 
